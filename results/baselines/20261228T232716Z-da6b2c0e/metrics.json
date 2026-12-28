@@ -1,0 +1,148 @@
+{
+  "run_id": "20261228T232716Z-da6b2c0e",
+  "created_utc": "2026-12-28T23:27:16.711762+00:00",
+  "stage": "validation-only baselines",
+  "test_performance_evaluated": false,
+  "coordinate_units": "unverified dataset units",
+  "selection_metric": "validation coordinate_mse",
+  "ridge_inputs": "32 standardized neural values at t-1; same eligible targets as sequence models",
+  "randomness": "deterministic mean predictor and SVD ridge; no stochastic training",
+  "git_commit": "f07976c397247a4ddba1faf9c1046a77fa3f1603",
+  "git_dirty": false,
+  "git_status": "",
+  "source_sha256": {
+    "src/lfp_decoding/__init__.py": "bb6a8c5a14b09a04c65e475a68371a7092e15a05fcafe1b5776416407ad5fdab",
+    "src/lfp_decoding/baselines.py": "1b816cdcb8d63a933a3a40a991037d872cf3a5bfb218ca70385ac415a1b782b8",
+    "src/lfp_decoding/data.py": "e1dcbe389d6468d643d46ea82207e51a8be1970881c4ed632b89a7d2a5cd07e3",
+    "src/lfp_decoding/metrics.py": "eef9555f3ad8df4bb25b82dbcfa13a3254b6daf5fb3b950ffe128f66914716e4"
+  },
+  "config_sha256": "32c915c95e81d983c5aa1086bfd0c11a90fe0e17170772dde495cffa1674949c",
+  "dataset_sha256": "2dd2bf4831fe474425dc6b2b3a97e1ec50da75f83eca0867a3fcf9721c6d66be",
+  "config": {
+    "dataset": "data/raw/delta_reach_20080724-111450-001_Processed.mat",
+    "dataset_sha256": "2dd2bf4831fe474425dc6b2b3a97e1ec50da75f83eca0867a3fcf9721c6d66be",
+    "sequence_length": 100,
+    "train_fraction": 0.7,
+    "validation_fraction": 0.15,
+    "ridge_alphas": [
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ]
+  },
+  "partitions": {
+    "train": [
+      0,
+      64260
+    ],
+    "validation": [
+      64260,
+      78030
+    ],
+    "test": [
+      78030,
+      91801
+    ]
+  },
+  "eligible_target_counts": {
+    "train": 63960,
+    "validation": 13570
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0"
+    },
+    "device": "CPU"
+  },
+  "train_mean_validation_metrics": {
+    "samples": 13570,
+    "coordinate_mse": 20226083.280242898,
+    "coordinate_rmse": 4497.341801580451,
+    "coordinate_mae": 3946.5324239382453,
+    "x_rmse": 4352.721139541365,
+    "y_rmse": 4637.454608066317,
+    "mean_euclidean_distance": 6056.823232185739,
+    "median_euclidean_distance": 6463.33111846451,
+    "rms_euclidean_distance": 6360.201770422523
+  },
+  "ridge_candidates": [
+    {
+      "alpha": 0.1,
+      "validation_metrics": {
+        "samples": 13570,
+        "coordinate_mse": 20834327.874573402,
+        "coordinate_rmse": 4564.463591110504,
+        "coordinate_mae": 3931.054215750564,
+        "x_rmse": 4735.919501404843,
+        "y_rmse": 4386.310776194513,
+        "mean_euclidean_distance": 6071.766979926332,
+        "median_euclidean_distance": 6176.2077644959645,
+        "rms_euclidean_distance": 6455.126315506677
+      }
+    },
+    {
+      "alpha": 1.0,
+      "validation_metrics": {
+        "samples": 13570,
+        "coordinate_mse": 20833811.08529728,
+        "coordinate_rmse": 4564.406980681859,
+        "coordinate_mae": 3931.025046062289,
+        "x_rmse": 4735.854918229717,
+        "y_rmse": 4386.26268753639,
+        "mean_euclidean_distance": 6071.704606635468,
+        "median_euclidean_distance": 6176.204634991071,
+        "rms_euclidean_distance": 6455.0462562707135
+      }
+    },
+    {
+      "alpha": 10.0,
+      "validation_metrics": {
+        "samples": 13570,
+        "coordinate_mse": 20828658.36734009,
+        "coordinate_rmse": 4563.842500277599,
+        "coordinate_mae": 3930.734230344373,
+        "x_rmse": 4735.210583187572,
+        "y_rmse": 4385.783563691736,
+        "mean_euclidean_distance": 6071.082575875257,
+        "median_euclidean_distance": 6175.871918041927,
+        "rms_euclidean_distance": 6454.247960427318
+      }
+    },
+    {
+      "alpha": 100.0,
+      "validation_metrics": {
+        "samples": 13570,
+        "coordinate_mse": 20778626.579965834,
+        "coordinate_rmse": 4558.357881953307,
+        "coordinate_mae": 3927.9048920471596,
+        "x_rmse": 4728.9102861108295,
+        "y_rmse": 4381.171152311543,
+        "mean_euclidean_distance": 6065.031341980721,
+        "median_euclidean_distance": 6172.293910836684,
+        "rms_euclidean_distance": 6446.491538808662
+      }
+    },
+    {
+      "alpha": 1000.0,
+      "validation_metrics": {
+        "samples": 13570,
+        "coordinate_mse": 20392553.392338715,
+        "coordinate_rmse": 4515.811487688422,
+        "coordinate_mae": 3906.226884239743,
+        "x_rmse": 4677.231274935678,
+        "y_rmse": 4348.403659441128,
+        "mean_euclidean_distance": 6017.64625363351,
+        "median_euclidean_distance": 6146.809658406748,
+        "rms_euclidean_distance": 6386.321851009188
+      }
+    }
+  ],
+  "selected_ridge_alpha": 1000.0,
+  "elapsed_seconds": 0.32635365500027547
+}

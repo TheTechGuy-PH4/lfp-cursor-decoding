@@ -129,3 +129,18 @@ revised experiments and baseline comparisons are complete.
 - All 10 data and metric tests passed in the WSL environment.
 - Original class-submission artifacts remain preserved separately.
 - Model training and revised neural-network results remain pending.
+
+## Validation baselines and LSTM implementation — 2026-12-28
+
+- Baseline run: 20261228T232716Z-da6b2c0e.
+- Baseline source commit: f07976c.
+- Training-mean validation coordinate MSE: 20226083.280242898.
+- Selected ridge alpha: 1000.0.
+- Ridge validation coordinate MSE: 20392553.392338715.
+- Ridge error was approximately 0.82% higher than the mean baseline.
+- No test performance was evaluated.
+- Added the original 26978-parameter LSTM architecture as reusable code.
+- Added streaming windows, validation checkpoint selection, and run records.
+- Added a separate one-epoch smoke mode.
+- All 14 data, metric, and TensorFlow tests passed in WSL.
+- Full revised LSTM training remains pending.
