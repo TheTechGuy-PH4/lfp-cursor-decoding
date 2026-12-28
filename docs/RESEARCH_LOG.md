@@ -163,3 +163,28 @@ revised experiments and baseline comparisons are complete.
   is explicitly implemented in the data adapter.
 - The untrained checkpoint round-trip test emitted an optimizer-state
   warning; its prediction-preservation assertion passed.
+
+## First full revised LSTM result — 2026-12-28
+
+- Run: 20261228T233552Z-full-9ee7fa88.
+- Source commit: da67522.
+- Seed: 42.
+- Training windows: 63960; validation windows: 13570.
+- Training stopped after 7 epochs; selected checkpoint: epoch 2.
+- Validation coordinate MSE: 19186715.579589892.
+- Approximately 5.14% lower MSE than the training-mean baseline.
+- This is a single-seed validation result, not a test result.
+- Historical class scores use different partitions and preprocessing;
+  direct improvement percentages against those scores are invalid.
+
+## Transformer runner implementation — 2026-12-28
+
+- Preserved the original three-layer Transformer architecture.
+- Expected trainable parameter count: 102658.
+- Uses the shared revised partitions, scaling, windows, and metrics.
+- Changed original fixed 20 epochs to a maximum of 50 epochs with
+  validation-MSE early stopping, patience 5, matching revised LSTM settings.
+- Equal epoch ceilings do not imply equal computational budgets.
+- Added best-checkpoint restoration and experiment records.
+- PyTorch environment tests: 14 passed; 4 TensorFlow tests skipped.
+- GPU smoke check and full Transformer experiment remain pending.
