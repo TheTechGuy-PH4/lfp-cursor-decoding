@@ -1,0 +1,35 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# Local secrets and editor settings
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Untouched source archive, including private chat exports
+/archive/
+
+# Local datasets and trained model artifacts
+/data/raw/*
+!/data/raw/README.md
+/models/*
+!/models/README.md
+
+# Temporary files
+*.tmp
+*.log
+
+# TensorFlow environment
+.venv-tf/

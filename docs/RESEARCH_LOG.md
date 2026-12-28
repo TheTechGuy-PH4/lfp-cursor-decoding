@@ -1,0 +1,114 @@
+# Research Development Record
+
+Author: Phillip Hogan
+Project: LFP-Based Cursor Position Decoding with LSTM and Transformer Models
+Research revision started: 2026-12-28
+
+## Historical class-submission baseline
+
+The original files are preserved locally in archive/original-project/.
+Historical results come from saved notebook outputs and PDF exports.
+They have not yet been reproduced in the revised environment.
+Original training dates and exact package versions remain unverified.
+
+| Model | Best logged validation MSE | Epoch | MAE at that epoch |
+|---|---:|---:|---:|
+| TensorFlow/Keras LSTM | 10241253.0000 | 14 | 2075.8450 |
+| PyTorch Transformer | 9658312.9585 | 15 | Not recorded |
+
+Original reports identify Transformer epoch 8, MSE 9702376.7571,
+as the best epoch. Audit of the full saved log identifies epoch 15
+as the actual minimum. This is a reporting correction, not a new run.
+
+## Verified dataset observations
+
+- MATLAB file: delta_reach_20080724-111450-001_Processed.mat
+- Neural array: 91801 samples by 32 channels.
+- Position array: 91801 samples by 2 coordinates.
+- Processed sampling-rate field: 300 Hz.
+- Three timestamp gaps: approximately 40, 58, and 19.5 seconds.
+- Neural and position arrays contain only finite values.
+- Coordinate units and dataset redistribution terms remain unverified.
+
+## Historical methodological limitations
+
+- Feature standardization was fitted before the chronological split.
+- The LSTM validation partition was also labeled and evaluated as test data.
+- Transformer MAE was not recorded.
+- The comparison incorrectly used MAE versus RMSE to rank absolute error.
+- Transformer training did not save the best-validation checkpoint.
+- Original sequence construction did not check timestamp continuity.
+- The main experiments did not establish fixed random seeds.
+- Exact historical dependency versions were not recorded.
+- The saved LSTM model did not include its fitted preprocessing scaler.
+
+## Revision ledger
+
+Status: planned unless explicitly marked complete.
+
+| ID | Revision | Category |
+|---|---|---|
+| R01 | Fit preprocessing on training data only | Methodology |
+| R02 | Define chronological train/validation/test partitions | Evaluation |
+| R03 | Prevent sequences and targets crossing recording gaps | Data handling |
+| R04 | Calculate matching MSE, RMSE, MAE, and 2D distance metrics | Evaluation |
+| R05 | Save best-validation weights and preprocessing parameters | Reproducibility |
+| R06 | Record seeds, configuration, dependencies, hardware, and data hash | Reproducibility |
+| R07 | Evaluate simple baselines and repeat runs across fixed seeds | Experimental design |
+| R08 | Correct explanations and regenerate reports and figures | Reporting |
+
+## Required record for every experiment
+
+- Unique run ID and timestamp.
+- Git commit and whether uncommitted changes were present.
+- Dataset SHA-256 hash.
+- Split boundaries, eligible window counts, and gap policy.
+- Input features, target alignment, preprocessing, and coordinate units.
+- Architecture, optimizer, learning rate, batch size, and epoch budget.
+- Random seed, framework versions, hardware, and execution duration.
+- Training history, selected epoch, checkpoint, predictions, and metrics.
+- Failure notes and deviations from the planned protocol.
+
+## Comparison rules
+
+- Keep historical results separate from revised-run results.
+- Do not attach historical outputs to modified code as if rerun.
+- Record each change before interpreting its effect.
+- Use controlled ablations when attributing effects to individual changes.
+- Report multiple-seed variation rather than only the best run.
+- Select checkpoints using validation data, not test performance.
+- Report prior inspection of this dataset; a newly designated test
+  partition is not a completely untouched external dataset.
+- Treat the larger HTML pipeline separately because its inputs and
+  prediction task differ from the two main neural-input-only experiments.
+
+## Research paper direction
+
+Develop the paper from the original experiments and their audited
+limitations. Separate reporting corrections, methodological corrections,
+and new experimental evidence. Determine the final claims after the
+revised experiments and baseline comparisons are complete.
+
+## TensorFlow environment troubleshooting — 2026-12-28
+
+- Initial installation: TensorFlow 2.22.1 with NumPy 2.6.0.
+- Import failed in TensorFlow's NumPy API export code for issubdtype.
+- Error: AttributeError involving builtin_function_or_method and _tf_api_names.
+- pip check passed, but runtime verification failed.
+- GPU execution was not reached.
+- Initial package inventory preserved in:
+  docs/environment/tensorflow-packages-import-failed.txt
+- Next diagnostic: pin NumPy to 2.3.5 and repeat runtime verification.
+- This is an environment change; no model training has occurred.
+
+## TensorFlow compatibility test outcome — 2026-12-28
+
+- NumPy changed from 2.6.0 to 2.3.5.
+- TensorFlow 2.22.1 now imports successfully.
+- TensorFlow detects the NVIDIA GeForce RTX 4080 SUPER.
+- Explicit GPU matrix multiplication completed with finite output.
+- pip check reports no broken requirements.
+- Basic GPU verification passed; LSTM training remains untested.
+- The working TensorFlow package inventory has been updated.
+- The failed configuration remains preserved separately.
+- PyTorch retains its separate environment and package inventory.
