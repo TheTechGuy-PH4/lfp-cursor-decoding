@@ -144,3 +144,22 @@ revised experiments and baseline comparisons are complete.
 - Added a separate one-epoch smoke mode.
 - All 14 data, metric, and TensorFlow tests passed in WSL.
 - Full revised LSTM training remains pending.
+
+## LSTM smoke-check outcome — 2026-12-28
+
+- Source commit: fdf8d80.
+- Run: 20261228T233201Z-smoke-e1bdb6b3.
+- All 14 tests passed.
+- Model architecture confirmed: 26978 trainable parameters.
+- Smoke training completed one epoch on 128 training windows.
+- Validation used 64 windows.
+- Best checkpoint was restored and predictions were saved.
+- Diagnostic validation coordinate MSE: 3087964.8141190186.
+- This subset score is not a full-run performance result.
+- Test performance was not evaluated.
+- Unit tests emitted GPU preallocation retries but recovered and passed.
+- Smoke training completed without those allocation errors.
+- Keras ignored its fit-level shuffle default; training dataset shuffling
+  is explicitly implemented in the data adapter.
+- The untrained checkpoint round-trip test emitted an optimizer-state
+  warning; its prediction-preservation assertion passed.

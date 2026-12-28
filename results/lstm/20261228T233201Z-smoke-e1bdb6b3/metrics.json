@@ -1,0 +1,11 @@
+{
+  "samples": 64,
+  "coordinate_mse": 3087964.8141190186,
+  "coordinate_rmse": 1757.2605993759203,
+  "coordinate_mae": 1669.9790531376639,
+  "x_rmse": 2091.459548192563,
+  "y_rmse": 1342.2840930712835,
+  "mean_euclidean_distance": 2427.466738233451,
+  "median_euclidean_distance": 2446.171480471316,
+  "rms_euclidean_distance": 2485.1417722613005
+}
