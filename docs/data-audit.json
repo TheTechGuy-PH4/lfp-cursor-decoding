@@ -1,0 +1,53 @@
+{
+  "dataset": "delta_reach_20080724-111450-001_Processed.mat",
+  "sha256": "2dd2bf4831fe474425dc6b2b3a97e1ec50da75f83eca0867a3fcf9721c6d66be",
+  "feature_shape": [
+    91801,
+    32
+  ],
+  "position_shape": [
+    91801,
+    2
+  ],
+  "sampling_rate_hz": 300.0,
+  "coordinate_units": "unverified",
+  "sequence_length": 100,
+  "target": "y[t] from neural features X[t-100:t]",
+  "interval_tolerance": "0.5/fs <= dt <= 1.5/fs, including target interval",
+  "split_protocol": "70% train, 15% validation, remainder test; chronological rows",
+  "prior_data_inspection": true,
+  "gaps": [
+    {
+      "after_row": 18600,
+      "seconds": 40.0032958984375
+    },
+    {
+      "after_row": 38850,
+      "seconds": 58.00335693359375
+    },
+    {
+      "after_row": 65850,
+      "seconds": 19.5032958984375
+    }
+  ],
+  "partitions": {
+    "train": {
+      "start_inclusive": 0,
+      "stop_exclusive": 64260,
+      "eligible_windows": 63960,
+      "excluded_windows": 200
+    },
+    "validation": {
+      "start_inclusive": 64260,
+      "stop_exclusive": 78030,
+      "eligible_windows": 13570,
+      "excluded_windows": 100
+    },
+    "test": {
+      "start_inclusive": 78030,
+      "stop_exclusive": 91801,
+      "eligible_windows": 13671,
+      "excluded_windows": 0
+    }
+  }
+}

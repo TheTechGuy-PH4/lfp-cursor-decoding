@@ -112,3 +112,20 @@ revised experiments and baseline comparisons are complete.
 - The working TensorFlow package inventory has been updated.
 - The failed configuration remains preserved separately.
 - PyTorch retains its separate environment and package inventory.
+
+## Shared data pipeline and baseline implementation — 2026-12-28
+
+- Dataset SHA-256 verified against the audited original.
+- Established chronological 70% training / 15% validation / remainder test.
+- Sequence inputs and their next-step target remain inside each partition.
+- Timestamp continuity checks exclude 300 gap-crossing candidate windows.
+- Eligible windows: train 63960; validation 13570; test 13671.
+- Added training-only feature-scaler fitting.
+- Added explicit coordinate MSE, RMSE, MAE, per-axis RMSE,
+  mean/median Euclidean distance, and RMS Euclidean distance.
+- Added training-mean and latest-neural-sample ridge baselines.
+- Ridge alpha is selected using validation coordinate MSE.
+- Baseline runner does not evaluate test performance.
+- All 10 data and metric tests passed in the WSL environment.
+- Original class-submission artifacts remain preserved separately.
+- Model training and revised neural-network results remain pending.
