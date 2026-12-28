@@ -1,0 +1,89 @@
+{
+  "run_id": "20261228T234553Z-smoke-11482475",
+  "created_utc": "2026-12-28T23:45:53.793662+00:00",
+  "mode": "smoke",
+  "status": "completed",
+  "test_performance_evaluated": false,
+  "coordinate_units": "unverified dataset units",
+  "git_commit": "e0862ee74933dc8901c101a2c85f8bc7f8eb8483",
+  "git_status": "",
+  "source_sha256": {
+    "src/lfp_decoding/__init__.py": "bb6a8c5a14b09a04c65e475a68371a7092e15a05fcafe1b5776416407ad5fdab",
+    "src/lfp_decoding/baselines.py": "1b816cdcb8d63a933a3a40a991037d872cf3a5bfb218ca70385ac415a1b782b8",
+    "src/lfp_decoding/data.py": "e1dcbe389d6468d643d46ea82207e51a8be1970881c4ed632b89a7d2a5cd07e3",
+    "src/lfp_decoding/lstm_model.py": "f7f212aeade4afa5529c9abdd5340580d5d39f6d43f4ba1def205109953d38aa",
+    "src/lfp_decoding/metrics.py": "eef9555f3ad8df4bb25b82dbcfa13a3254b6daf5fb3b950ffe128f66914716e4",
+    "src/lfp_decoding/train_lstm.py": "02842647d4d6d1a736756b3b8eb44d0c8f467d110a187acf4713e67ae2b3ca46",
+    "src/lfp_decoding/train_transformer.py": "c93c6e5152b94fd3ae8803451f69f428a777b9e21b384a35fd939c8873d40bbb",
+    "src/lfp_decoding/transformer_model.py": "5215e0f1166bfcafa2bb1f3adb985b4eb3d4a24fd2096055088d6d9da7e51aa4"
+  },
+  "dataset_sha256": "2dd2bf4831fe474425dc6b2b3a97e1ec50da75f83eca0867a3fcf9721c6d66be",
+  "config_sha256": "1876f15409a8f755c60d3f98eca2ed5a52b8d35c8dfc3fd1e1d6fbe17cdc50c9",
+  "config": {
+    "dataset": "data/raw/delta_reach_20080724-111450-001_Processed.mat",
+    "dataset_sha256": "2dd2bf4831fe474425dc6b2b3a97e1ec50da75f83eca0867a3fcf9721c6d66be",
+    "sequence_length": 100,
+    "train_fraction": 0.7,
+    "validation_fraction": 0.15,
+    "seed": 42,
+    "learning_rate": 0.001,
+    "batch_size": 32,
+    "max_epochs": 50,
+    "early_stopping_patience": 5,
+    "require_gpu": true,
+    "deterministic_ops": true
+  },
+  "partitions": {
+    "train": [
+      0,
+      64260
+    ],
+    "validation": [
+      64260,
+      78030
+    ],
+    "test": [
+      78030,
+      91801
+    ]
+  },
+  "used_target_counts": {
+    "train": 128,
+    "validation": 64
+  },
+  "target_preprocessing": "none; original coordinate values",
+  "selection_metric": "validation MSE; restore best checkpoint",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "2.6.0",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "torch": "2.14.1+cu126"
+    },
+    "device": "cuda",
+    "cuda_runtime": "12.6",
+    "cudnn_version": 91002,
+    "cublas_workspace_config": ":4096:8",
+    "gpu_name": "NVIDIA GeForce RTX 4080 SUPER",
+    "nvidia_smi": "name, memory.total [MiB], driver_version\nNVIDIA GeForce RTX 4080 SUPER, 16376 MiB, 610.88"
+  },
+  "git_dirty": false,
+  "parameter_count": 102658,
+  "epochs_requested": 1,
+  "selected_epoch": 1,
+  "epochs_completed": 1,
+  "validation_metrics": {
+    "samples": 64,
+    "coordinate_mse": 3087472.7497981875,
+    "coordinate_rmse": 1757.1205848769139,
+    "coordinate_mae": 1669.4544251007028,
+    "x_rmse": 2092.612324671216,
+    "y_rmse": 1340.119083600597,
+    "mean_euclidean_distance": 2427.1881800375736,
+    "median_euclidean_distance": 2445.9326972486388,
+    "rms_euclidean_distance": 2484.9437618578763
+  },
+  "elapsed_seconds": 1.724269911999727
+}

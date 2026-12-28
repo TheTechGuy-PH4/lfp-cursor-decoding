@@ -188,3 +188,19 @@ revised experiments and baseline comparisons are complete.
 - Added best-checkpoint restoration and experiment records.
 - PyTorch environment tests: 14 passed; 4 TensorFlow tests skipped.
 - GPU smoke check and full Transformer experiment remain pending.
+
+## Transformer smoke-check outcome — 2026-12-28
+
+- Source commit: e0862ee.
+- Run: 20261228T234553Z-smoke-11482475.
+- All 14 applicable tests passed; 4 TensorFlow tests skipped.
+- Model architecture confirmed: 102658 trainable parameters.
+- Smoke training completed one epoch on 128 training windows.
+- Validation used 64 windows.
+- Best checkpoint was restored and predictions were saved.
+- Diagnostic validation coordinate MSE: 3087472.7497981875.
+- This subset score is not a full-run performance result.
+- Test performance was not evaluated.
+- PyTorch emitted a nested-tensor performance warning associated
+  with the preserved sequence-first encoder layout.
+- Full revised Transformer training remains pending.
