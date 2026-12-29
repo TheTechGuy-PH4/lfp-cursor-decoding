@@ -204,3 +204,28 @@ revised experiments and baseline comparisons are complete.
 - PyTorch emitted a nested-tensor performance warning associated
   with the preserved sequence-first encoder layout.
 - Full revised Transformer training remains pending.
+
+## Full Transformer result and verified comparison — 2026-12-28
+
+- Transformer run: 20261228T234646Z-full-f70dea76.
+- Source commit: 5c91292.
+- Seed: 42; completed 8 epochs; selected checkpoint: epoch 3.
+- Validation coordinate MSE: 14671970.8793941.
+- Verified identical dataset hash, validation targets, and ground truth
+  across the baselines, LSTM, and Transformer: 13570 targets.
+- Transformer validation MSE was approximately 23.53% below LSTM.
+- Transformer also had the lowest validation MAE in this initial comparison.
+- Results remain single-seed validation findings.
+- Test performance was not evaluated.
+
+## Additional-seed study plan — 2026-12-28
+
+- Retain completed seed-42 runs as previously inspected pilots.
+- Add seeds 7, 21, 84, and 2026 for each neural model.
+- Keep model implementations and all non-seed settings fixed.
+- Execute eight additional experiments sequentially.
+- Report every planned seed, including failures.
+- Summarize per-seed metrics, means, and sample standard deviations.
+- Seed variation measures training variability on this recording and split;
+  it does not establish generalization across subjects or sessions.
+- Keep test performance unevaluated.

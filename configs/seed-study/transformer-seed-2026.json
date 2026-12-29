@@ -1,0 +1,14 @@
+{
+  "dataset": "data/raw/delta_reach_20080724-111450-001_Processed.mat",
+  "dataset_sha256": "2dd2bf4831fe474425dc6b2b3a97e1ec50da75f83eca0867a3fcf9721c6d66be",
+  "sequence_length": 100,
+  "train_fraction": 0.7,
+  "validation_fraction": 0.15,
+  "seed": 2026,
+  "learning_rate": 0.001,
+  "batch_size": 32,
+  "max_epochs": 50,
+  "early_stopping_patience": 5,
+  "require_gpu": true,
+  "deterministic_ops": true
+}

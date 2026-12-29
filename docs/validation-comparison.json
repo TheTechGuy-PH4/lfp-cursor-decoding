@@ -1,0 +1,56 @@
+{
+  "validation_targets_verified": 13570,
+  "dataset_sha256": "2dd2bf4831fe474425dc6b2b3a97e1ec50da75f83eca0867a3fcf9721c6d66be",
+  "test_performance_evaluated": false,
+  "runs": {
+    "baseline": "results/baselines/20261228T232716Z-da6b2c0e",
+    "lstm": "results/lstm/20261228T233552Z-full-9ee7fa88",
+    "transformer": "results/transformer/20261228T234646Z-full-f70dea76"
+  },
+  "metrics": {
+    "training_mean": {
+      "samples": 13570,
+      "coordinate_mse": 20226083.280242898,
+      "coordinate_rmse": 4497.341801580451,
+      "coordinate_mae": 3946.5324239382453,
+      "x_rmse": 4352.721139541365,
+      "y_rmse": 4637.454608066317,
+      "mean_euclidean_distance": 6056.823232185739,
+      "median_euclidean_distance": 6463.33111846451,
+      "rms_euclidean_distance": 6360.201770422523
+    },
+    "ridge": {
+      "samples": 13570,
+      "coordinate_mse": 20392553.392338715,
+      "coordinate_rmse": 4515.811487688422,
+      "coordinate_mae": 3906.226884239743,
+      "x_rmse": 4677.231274935678,
+      "y_rmse": 4348.403659441128,
+      "mean_euclidean_distance": 6017.64625363351,
+      "median_euclidean_distance": 6146.809658406748,
+      "rms_euclidean_distance": 6386.321851009188
+    },
+    "lstm": {
+      "samples": 13570,
+      "coordinate_mse": 19186715.579589892,
+      "coordinate_rmse": 4380.264327593701,
+      "coordinate_mae": 3720.7445992147914,
+      "x_rmse": 4357.756133010759,
+      "y_rmse": 4402.657452537829,
+      "mean_euclidean_distance": 5708.974254798538,
+      "median_euclidean_distance": 5985.24346909506,
+      "rms_euclidean_distance": 6194.629218862076
+    },
+    "transformer": {
+      "samples": 13570,
+      "coordinate_mse": 14671970.8793941,
+      "coordinate_rmse": 3830.400877113791,
+      "coordinate_mae": 3088.1021882105574,
+      "x_rmse": 3488.5864521626395,
+      "y_rmse": 4144.117074187877,
+      "mean_euclidean_distance": 4713.590695154524,
+      "median_euclidean_distance": 4082.468882466802,
+      "rms_euclidean_distance": 5417.004869740123
+    }
+  }
+}
