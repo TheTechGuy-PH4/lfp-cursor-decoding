@@ -1,0 +1,85 @@
+{
+  "stage": "validation-only five-seed study",
+  "seeds": [
+    7,
+    21,
+    42,
+    84,
+    2026
+  ],
+  "initial_pilot_seed": 42,
+  "test_performance_evaluated": false,
+  "orchestration_commit": "76a913bf33c30dc71824df48be3a688032f2e5c8",
+  "prospective_source_sha256": {
+    "src/lfp_decoding/__init__.py": "bb6a8c5a14b09a04c65e475a68371a7092e15a05fcafe1b5776416407ad5fdab",
+    "src/lfp_decoding/baselines.py": "1b816cdcb8d63a933a3a40a991037d872cf3a5bfb218ca70385ac415a1b782b8",
+    "src/lfp_decoding/data.py": "e1dcbe389d6468d643d46ea82207e51a8be1970881c4ed632b89a7d2a5cd07e3",
+    "src/lfp_decoding/lstm_model.py": "f7f212aeade4afa5529c9abdd5340580d5d39f6d43f4ba1def205109953d38aa",
+    "src/lfp_decoding/metrics.py": "eef9555f3ad8df4bb25b82dbcfa13a3254b6daf5fb3b950ffe128f66914716e4",
+    "src/lfp_decoding/train_lstm.py": "02842647d4d6d1a736756b3b8eb44d0c8f467d110a187acf4713e67ae2b3ca46",
+    "src/lfp_decoding/train_transformer.py": "c93c6e5152b94fd3ae8803451f69f428a777b9e21b384a35fd939c8873d40bbb",
+    "src/lfp_decoding/transformer_model.py": "5215e0f1166bfcafa2bb1f3adb985b4eb3d4a24fd2096055088d6d9da7e51aa4"
+  },
+  "runs": [
+    {
+      "framework": "lstm",
+      "seed": 42,
+      "run": "results/lstm/20261228T233552Z-full-9ee7fa88",
+      "preexisting_pilot": true
+    },
+    {
+      "framework": "transformer",
+      "seed": 42,
+      "run": "results/transformer/20261228T234646Z-full-f70dea76",
+      "preexisting_pilot": true
+    },
+    {
+      "framework": "lstm",
+      "seed": 7,
+      "run": "results/lstm/20261229T000333Z-full-ee9c4999",
+      "preexisting_pilot": false
+    },
+    {
+      "framework": "transformer",
+      "seed": 7,
+      "run": "results/transformer/20261229T000846Z-full-8506f693",
+      "preexisting_pilot": false
+    },
+    {
+      "framework": "lstm",
+      "seed": 21,
+      "run": "results/lstm/20261229T001043Z-full-506bd815",
+      "preexisting_pilot": false
+    },
+    {
+      "framework": "transformer",
+      "seed": 21,
+      "run": "results/transformer/20261229T001945Z-full-20b64e85",
+      "preexisting_pilot": false
+    },
+    {
+      "framework": "lstm",
+      "seed": 84,
+      "run": "results/lstm/20261229T002202Z-full-ea552b4e",
+      "preexisting_pilot": false
+    },
+    {
+      "framework": "transformer",
+      "seed": 84,
+      "run": "results/transformer/20261229T002613Z-full-6ec0e46e",
+      "preexisting_pilot": false
+    },
+    {
+      "framework": "lstm",
+      "seed": 2026,
+      "run": "results/lstm/20261229T002911Z-full-3cf8a099",
+      "preexisting_pilot": false
+    },
+    {
+      "framework": "transformer",
+      "seed": 2026,
+      "run": "results/transformer/20261229T003418Z-full-4761fcbd",
+      "preexisting_pilot": false
+    }
+  ]
+}

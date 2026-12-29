@@ -229,3 +229,13 @@ revised experiments and baseline comparisons are complete.
 - Seed variation measures training variability on this recording and split;
   it does not establish generalization across subjects or sessions.
 - Keep test performance unevaluated.
+
+## MotherLand IEEE conference paper format v1.0
+
+- Adopted IEEEtran conference layout: two columns, 10-point body text.
+- All paper pages and figure backgrounds remain white.
+- Added the existing ML Tech logo at the upper left of branded pages.
+- Applied the documented MotherLand purple/gold/silver/black palette.
+- Included an unbranded layout mode for venue-specific submission requirements.
+- Preserved the previous paper files under archive/paper-before-mltech-ieee-v1.0/.
+- No numerical implementation, training configuration, prediction, checkpoint, or measurement changed.

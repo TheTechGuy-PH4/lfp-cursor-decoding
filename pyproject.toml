@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lfp-cursor-decoding"
+version = "0.1.0"
+description = "Reproducible LFP cursor-position prediction with LSTM and Transformer models"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{name = "Phillip Hogan"}]
+dependencies = ["numpy", "scipy", "scikit-learn"]
+
+[project.optional-dependencies]
+analysis = ["matplotlib", "jupyterlab", "ipykernel", "nbformat"]
+
+[project.scripts]
+lfp-baselines = "lfp_decoding.baselines:main"
+lfp-train-lstm = "lfp_decoding.train_lstm:main"
+lfp-train-transformer = "lfp_decoding.train_transformer:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

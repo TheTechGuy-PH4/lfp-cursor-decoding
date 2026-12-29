@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.npz binary
+*.keras binary
+*.h5 binary
+*.pt binary
+*.zip binary
+# Keep historical copies byte-identical to their recorded source hashes.
+notebooks/class-submission/** -text
+notebooks/supplementary/** -text
+docs/reports/class-submission/** -text
+docs/reference/** -text
+artifacts/class-submission/** -text

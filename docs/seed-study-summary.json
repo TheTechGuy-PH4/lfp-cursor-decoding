@@ -1,0 +1,301 @@
+{
+  "stage": "validation-only five-seed study",
+  "seeds": [
+    7,
+    21,
+    42,
+    84,
+    2026
+  ],
+  "validation_targets_verified": 13570,
+  "dataset_sha256": "2dd2bf4831fe474425dc6b2b3a97e1ec50da75f83eca0867a3fcf9721c6d66be",
+  "coordinate_units": "unverified dataset units",
+  "test_performance_evaluated": false,
+  "metric_explanations": {
+    "mean_euclidean_distance": "Average direct 2D cursor-position miss",
+    "coordinate_mae": "Average error per horizontal/vertical coordinate",
+    "coordinate_rmse": "Coordinate error emphasizing large misses",
+    "coordinate_mse": "Squared coordinate-error score used for checkpoint selection",
+    "median_euclidean_distance": "Middle direct 2D cursor-position miss",
+    "rms_euclidean_distance": "Direct 2D position error emphasizing large misses",
+    "x_rmse": "Horizontal error emphasizing large misses",
+    "y_rmse": "Vertical error emphasizing large misses"
+  },
+  "baselines": {
+    "training_mean": {
+      "samples": 13570,
+      "coordinate_mse": 20226083.280242898,
+      "coordinate_rmse": 4497.341801580451,
+      "coordinate_mae": 3946.5324239382453,
+      "x_rmse": 4352.721139541365,
+      "y_rmse": 4637.454608066317,
+      "mean_euclidean_distance": 6056.823232185739,
+      "median_euclidean_distance": 6463.33111846451,
+      "rms_euclidean_distance": 6360.201770422523
+    },
+    "ridge": {
+      "samples": 13570,
+      "coordinate_mse": 20392553.392338715,
+      "coordinate_rmse": 4515.811487688422,
+      "coordinate_mae": 3906.226884239743,
+      "x_rmse": 4677.231274935678,
+      "y_rmse": 4348.403659441128,
+      "mean_euclidean_distance": 6017.64625363351,
+      "median_euclidean_distance": 6146.809658406748,
+      "rms_euclidean_distance": 6386.321851009188
+    }
+  },
+  "per_seed": [
+    {
+      "model": "lstm",
+      "seed": 7,
+      "selected_epoch": 5,
+      "epochs_completed": 10,
+      "run": "results/lstm/20261229T000333Z-full-ee9c4999",
+      "preexisting_pilot": false,
+      "samples": 13570,
+      "coordinate_mse": 15749541.296776429,
+      "coordinate_rmse": 3968.569175002047,
+      "coordinate_mae": 3100.3243047987285,
+      "x_rmse": 3914.666249191504,
+      "y_rmse": 4021.7497126243175,
+      "mean_euclidean_distance": 4771.815236872296,
+      "median_euclidean_distance": 4265.689318319298,
+      "rms_euclidean_distance": 5612.4043505037
+    },
+    {
+      "model": "lstm",
+      "seed": 21,
+      "selected_epoch": 13,
+      "epochs_completed": 18,
+      "run": "results/lstm/20261229T001043Z-full-506bd815",
+      "preexisting_pilot": false,
+      "samples": 13570,
+      "coordinate_mse": 15811044.183549272,
+      "coordinate_rmse": 3976.3103731410697,
+      "coordinate_mae": 2991.6881652600355,
+      "x_rmse": 3906.915693943459,
+      "y_rmse": 4044.5145725435136,
+      "mean_euclidean_distance": 4727.092120563408,
+      "median_euclidean_distance": 3988.944063667982,
+      "rms_euclidean_distance": 5623.352057900923
+    },
+    {
+      "model": "lstm",
+      "seed": 42,
+      "selected_epoch": 2,
+      "epochs_completed": 7,
+      "run": "results/lstm/20261228T233552Z-full-9ee7fa88",
+      "preexisting_pilot": true,
+      "samples": 13570,
+      "coordinate_mse": 19186715.579589892,
+      "coordinate_rmse": 4380.264327593701,
+      "coordinate_mae": 3720.7445992147914,
+      "x_rmse": 4357.756133010759,
+      "y_rmse": 4402.657452537829,
+      "mean_euclidean_distance": 5708.974254798538,
+      "median_euclidean_distance": 5985.24346909506,
+      "rms_euclidean_distance": 6194.629218862076
+    },
+    {
+      "model": "lstm",
+      "seed": 84,
+      "selected_epoch": 3,
+      "epochs_completed": 8,
+      "run": "results/lstm/20261229T002202Z-full-ea552b4e",
+      "preexisting_pilot": false,
+      "samples": 13570,
+      "coordinate_mse": 16990953.738199543,
+      "coordinate_rmse": 4122.008459258611,
+      "coordinate_mae": 3454.320621140077,
+      "x_rmse": 4261.829734106373,
+      "y_rmse": 3977.2747948671968,
+      "mean_euclidean_distance": 5305.688303014616,
+      "median_euclidean_distance": 4901.016782254823,
+      "rms_euclidean_distance": 5829.400267300153
+    },
+    {
+      "model": "lstm",
+      "seed": 2026,
+      "selected_epoch": 5,
+      "epochs_completed": 10,
+      "run": "results/lstm/20261229T002911Z-full-3cf8a099",
+      "preexisting_pilot": false,
+      "samples": 13570,
+      "coordinate_mse": 19479865.87914766,
+      "coordinate_rmse": 4413.60010412675,
+      "coordinate_mae": 3471.0372736550885,
+      "x_rmse": 4597.229990605175,
+      "y_rmse": 4221.991019859665,
+      "mean_euclidean_distance": 5371.4667762686,
+      "median_euclidean_distance": 4847.797277016201,
+      "rms_euclidean_distance": 6241.773126147355
+    },
+    {
+      "model": "transformer",
+      "seed": 7,
+      "selected_epoch": 2,
+      "epochs_completed": 7,
+      "run": "results/transformer/20261229T000846Z-full-8506f693",
+      "preexisting_pilot": false,
+      "samples": 13570,
+      "coordinate_mse": 16808151.28703094,
+      "coordinate_rmse": 4099.7745409999,
+      "coordinate_mae": 3472.9390032407055,
+      "x_rmse": 3758.8640726871117,
+      "y_rmse": 4414.435802809226,
+      "mean_euclidean_distance": 5390.869306674909,
+      "median_euclidean_distance": 5251.759065025835,
+      "rms_euclidean_distance": 5797.956758553989
+    },
+    {
+      "model": "transformer",
+      "seed": 21,
+      "selected_epoch": 2,
+      "epochs_completed": 7,
+      "run": "results/transformer/20261229T001945Z-full-20b64e85",
+      "preexisting_pilot": false,
+      "samples": 13570,
+      "coordinate_mse": 15700245.780094704,
+      "coordinate_rmse": 3962.353565760469,
+      "coordinate_mae": 3372.534159593112,
+      "x_rmse": 3743.514590077919,
+      "y_rmse": 4169.723021264501,
+      "mean_euclidean_distance": 5176.373155860919,
+      "median_euclidean_distance": 4964.72789621913,
+      "rms_euclidean_distance": 5603.614151615849
+    },
+    {
+      "model": "transformer",
+      "seed": 42,
+      "selected_epoch": 3,
+      "epochs_completed": 8,
+      "run": "results/transformer/20261228T234646Z-full-f70dea76",
+      "preexisting_pilot": true,
+      "samples": 13570,
+      "coordinate_mse": 14671970.8793941,
+      "coordinate_rmse": 3830.400877113791,
+      "coordinate_mae": 3088.1021882105574,
+      "x_rmse": 3488.5864521626395,
+      "y_rmse": 4144.117074187877,
+      "mean_euclidean_distance": 4713.590695154524,
+      "median_euclidean_distance": 4082.468882466802,
+      "rms_euclidean_distance": 5417.004869740123
+    },
+    {
+      "model": "transformer",
+      "seed": 84,
+      "selected_epoch": 4,
+      "epochs_completed": 9,
+      "run": "results/transformer/20261229T002613Z-full-6ec0e46e",
+      "preexisting_pilot": false,
+      "samples": 13570,
+      "coordinate_mse": 14014961.144611608,
+      "coordinate_rmse": 3743.6561199730418,
+      "coordinate_mae": 2766.0514216530055,
+      "x_rmse": 3316.2501856971403,
+      "y_rmse": 4127.033679907022,
+      "mean_euclidean_distance": 4226.355766364897,
+      "median_euclidean_distance": 3406.3452755636595,
+      "rms_euclidean_distance": 5294.329257726914
+    },
+    {
+      "model": "transformer",
+      "seed": 2026,
+      "selected_epoch": 2,
+      "epochs_completed": 7,
+      "run": "results/transformer/20261229T003418Z-full-4761fcbd",
+      "preexisting_pilot": false,
+      "samples": 13570,
+      "coordinate_mse": 15734031.581650218,
+      "coordinate_rmse": 3966.614624796593,
+      "coordinate_mae": 3381.9786108446124,
+      "x_rmse": 3797.357021898717,
+      "y_rmse": 4128.939671578763,
+      "mean_euclidean_distance": 5201.961370060367,
+      "median_euclidean_distance": 5074.5995579168675,
+      "rms_euclidean_distance": 5609.640199094808
+    }
+  ],
+  "aggregate": {
+    "lstm": {
+      "mean_euclidean_distance": {
+        "mean": 5177.007338303491,
+        "sample_sd": 419.5135296251704
+      },
+      "coordinate_mae": {
+        "mean": 3347.6229928137445,
+        "sample_sd": 297.3556138401396
+      },
+      "coordinate_rmse": {
+        "mean": 4172.150487824436,
+        "sample_sd": 214.43076504691405
+      },
+      "coordinate_mse": {
+        "mean": 17443624.13545256,
+        "sample_sd": 1797553.384019092
+      },
+      "median_euclidean_distance": {
+        "mean": 4797.738182070672,
+        "sample_sd": 768.2065328307797
+      },
+      "rms_euclidean_distance": {
+        "mean": 5900.3118041428415,
+        "sample_sd": 303.25089611938427
+      },
+      "x_rmse": {
+        "mean": 4207.679560171454,
+        "sample_sd": 297.28793304779236
+      },
+      "y_rmse": {
+        "mean": 4133.637510486505,
+        "sample_sd": 176.8397212546828
+      }
+    },
+    "transformer": {
+      "mean_euclidean_distance": {
+        "mean": 4941.830058823123,
+        "sample_sd": 471.25144027945225
+      },
+      "coordinate_mae": {
+        "mean": 3216.3210767083992,
+        "sample_sd": 290.20706044542663
+      },
+      "coordinate_rmse": {
+        "mean": 3920.5599457287585,
+        "sample_sd": 137.3037076321344
+      },
+      "coordinate_mse": {
+        "mean": 15385872.134556312,
+        "sample_sd": 1076101.264013653
+      },
+      "median_euclidean_distance": {
+        "mean": 4555.980135438459,
+        "sample_sd": 785.1787016187691
+      },
+      "rms_euclidean_distance": {
+        "mean": 5544.509047346336,
+        "sample_sd": 194.17676549747486
+      },
+      "x_rmse": {
+        "mean": 3620.9144645047054,
+        "sample_sd": 209.47785496307355
+      },
+      "y_rmse": {
+        "mean": 4196.849849949477,
+        "sample_sd": 122.82746769518936
+      }
+    }
+  },
+  "transformer_lower_error_seed_counts": {
+    "mean_euclidean_distance": 3,
+    "coordinate_mae": 3,
+    "coordinate_rmse": 4,
+    "coordinate_mse": 4,
+    "median_euclidean_distance": 2,
+    "rms_euclidean_distance": 4,
+    "x_rmse": 5,
+    "y_rmse": 2
+  },
+  "spread_definition": "Sample standard deviation across five training seeds; not a confidence interval or across-session uncertainty."
+}

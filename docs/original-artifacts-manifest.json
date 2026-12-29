@@ -1,0 +1,124 @@
+{
+  "policy": "Original files are unchanged; local chat exports stay in the archive; raw dataset stays Git-ignored.",
+  "files": [
+    {
+      "original_relative_path": "AI Model Results/ChatGPT Chat.docx",
+      "organized_relative_path": null,
+      "disposition": "preserved_in_local_archive",
+      "bytes": 78453,
+      "sha256": "f1400b313eeb2eea1013c6f6579a79f74eae56bb0a78252d5c3a8174b536764e"
+    },
+    {
+      "original_relative_path": "AI Model Results/ChatGPT Chat.pdf",
+      "organized_relative_path": null,
+      "disposition": "preserved_in_local_archive",
+      "bytes": 391140,
+      "sha256": "eb7116c9ae2a5e245dc849aec54a364235b23aa156f9775d1f4a29b25b21273c"
+    },
+    {
+      "original_relative_path": "AI Model Results/Final_Project_LSTM.pdf",
+      "organized_relative_path": "docs/reports/class-submission/lstm-notebook.pdf",
+      "disposition": "organized_historical_artifact",
+      "bytes": 354636,
+      "sha256": "73858c5307f5b8053cd34fa3128371e1e5b0944908772345ecbb9d1af39d77b4"
+    },
+    {
+      "original_relative_path": "AI Model Results/Final_Project_Transformer-Based.pdf",
+      "organized_relative_path": "docs/reports/class-submission/transformer-notebook.pdf",
+      "disposition": "organized_historical_artifact",
+      "bytes": 342801,
+      "sha256": "d5fa980fedb716ba6c171963cf538a37f6d8ad4f695c3e84e5f6562fe0892f58"
+    },
+    {
+      "original_relative_path": "AI Model Results/Report - Final_Project_LSTM.pdf",
+      "organized_relative_path": "docs/reports/class-submission/lstm-report.pdf",
+      "disposition": "organized_historical_artifact",
+      "bytes": 394489,
+      "sha256": "627ae7cae2c1c3ccb41372747cd96863ae3b01edbbe2e9de1efb9d2448f8cfad"
+    },
+    {
+      "original_relative_path": "AI Model Results/Report - Final_Project_Transformer-Based.pdf",
+      "organized_relative_path": "docs/reports/class-submission/transformer-report.pdf",
+      "disposition": "organized_historical_artifact",
+      "bytes": 411924,
+      "sha256": "38d487ccd0adbcbe45f35049eab6fce14339b8786495e35d0a8662e30a4d72ca"
+    },
+    {
+      "original_relative_path": "Final_Project_LSTM.html",
+      "organized_relative_path": "docs/reports/class-submission/lstm-notebook.html",
+      "disposition": "organized_historical_artifact",
+      "bytes": 484812,
+      "sha256": "75591ef5c8952da203abded27cb1c1a8102b8fde768547e226dd092332f56543"
+    },
+    {
+      "original_relative_path": "Final_Project_LSTM.ipynb",
+      "organized_relative_path": "notebooks/class-submission/lstm-original.ipynb",
+      "disposition": "organized_historical_artifact",
+      "bytes": 188843,
+      "sha256": "4a29cd6b6d25f2d1651f6d30e8983d55a205f6c4162cb0b0976deb967a937cb8"
+    },
+    {
+      "original_relative_path": "Final_Project_Transformer-Based.html",
+      "organized_relative_path": "docs/reports/class-submission/transformer-notebook.html",
+      "disposition": "organized_historical_artifact",
+      "bytes": 347233,
+      "sha256": "0f50b69cc4a93b2a40a5965c9837cae93e652b4905047613cf650fd1c07c8bab"
+    },
+    {
+      "original_relative_path": "Final_Project_Transformer-Based.ipynb",
+      "organized_relative_path": "notebooks/class-submission/transformer-original.ipynb",
+      "disposition": "organized_historical_artifact",
+      "bytes": 43883,
+      "sha256": "e7a11c2358d20e2f9a5eebe367486aee3cef70585e0389f373e9792377358e60"
+    },
+    {
+      "original_relative_path": "LFP_MouseXY_submit_V.html",
+      "organized_relative_path": "docs/reference/lfp-pipeline-original.html",
+      "disposition": "organized_historical_artifact",
+      "bytes": 420988,
+      "sha256": "36c4ba07f2dd4b7290b09dcfe37932efb44a965d007fd67c731913f8eb5c060b"
+    },
+    {
+      "original_relative_path": "LFP_data_analysis_and_exploration.html",
+      "organized_relative_path": "docs/reference/lfp-exploration-original.html",
+      "disposition": "organized_historical_artifact",
+      "bytes": 1243900,
+      "sha256": "b01f1c180dbe613b1c02a8c2e738962602b41ab124f24a66890432fcce162aef"
+    },
+    {
+      "original_relative_path": "MNIST_Perceptron_SOL.ipynb",
+      "organized_relative_path": "notebooks/supplementary/mnist-perceptron-original.ipynb",
+      "disposition": "organized_historical_artifact",
+      "bytes": 933496,
+      "sha256": "07439403252ee86d615fd597c245e94596b12cf5ea0af5887511718c9da27dfc"
+    },
+    {
+      "original_relative_path": "activation functions plot.ipynb",
+      "organized_relative_path": "notebooks/supplementary/activation-functions-original.ipynb",
+      "disposition": "organized_historical_artifact",
+      "bytes": 157108,
+      "sha256": "daec5dc74e5af7cbbc9ee281c3daf6c712b42456504b8125e4b0e956a84843d4"
+    },
+    {
+      "original_relative_path": "delta_reach_20080724-111450-001_Processed.mat",
+      "organized_relative_path": "data/raw/delta_reach_20080724-111450-001_Processed.mat",
+      "disposition": "local_instructor_provided_dataset",
+      "bytes": 11700402,
+      "sha256": "2dd2bf4831fe474425dc6b2b3a97e1ec50da75f83eca0867a3fcf9721c6d66be"
+    },
+    {
+      "original_relative_path": "lstm_model.h5",
+      "organized_relative_path": "artifacts/class-submission/models/lstm_model.h5",
+      "disposition": "organized_historical_artifact",
+      "bytes": 359848,
+      "sha256": "f7d8bc15ce6750baf9b7fdb46361c601847c4ea0c901a476ef857e3756dcd9de"
+    },
+    {
+      "original_relative_path": "lstm_model.keras",
+      "organized_relative_path": "artifacts/class-submission/models/lstm_model.keras",
+      "disposition": "organized_historical_artifact",
+      "bytes": 350994,
+      "sha256": "a592e3a2698ce687a9dae6de69281c0cc26dd236d528592447662a5ddba05b81"
+    }
+  ]
+}

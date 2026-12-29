@@ -1,0 +1,52 @@
+% MotherLand Technologies brand layer for the IEEEtran conference class.
+% This file does not change text width/height, margins, font sizes, or column spacing.
+\usepackage{eso-pic}
+\definecolor{MLBlack}{HTML}{050507}
+\definecolor{MLMidnightPurple}{HTML}{190B2D}
+\definecolor{MLDeepPurple}{HTML}{2A1247}
+\definecolor{MLRoyalPurple}{HTML}{4A206A}
+\definecolor{MLPurpleGlow}{HTML}{7C4AA5}
+\definecolor{MLGold}{HTML}{D4AF37}
+\definecolor{MLDarkGold}{HTML}{8C6B18}
+\definecolor{MLSilver}{HTML}{B9BEC8}
+\definecolor{MLChrome}{HTML}{E6E8EC}
+\definecolor{MLSteel}{HTML}{747B87}
+\newif\ifMLBranded
+\ifdefined\MLSubmissionMode\MLBrandedfalse\else\MLBrandedtrue\fi
+\providecommand{\MLHeaderLabel}{RESEARCH PAPER}
+\providecommand{\MLPaperStatus}{VALIDATION DRAFT}
+\pagecolor{white}
+\color{black}
+\newcommand{\mSD}[2]{#1\,$\pm$\,#2}
+\newcommand{\MLLogoFile}{assets/motherland-mltech-logo.png}
+\IfFileExists{assets/motherland-mltech-logo.png}{}{\renewcommand{\MLLogoFile}{paper/assets/motherland-mltech-logo.png}}
+\newcommand{\MLSection}[1]{\section{\ifMLBranded\texorpdfstring{\textcolor{MLMidnightPurple}{#1}}{#1}\else#1\fi}}
+\newcommand{\MLSubsection}[1]{\subsection{\ifMLBranded\texorpdfstring{\textcolor{MLDarkGold}{#1}}{#1}\else#1\fi}}
+\newcommand{\MLUnnumberedSection}[1]{\section*{\ifMLBranded\textcolor{MLMidnightPurple}{#1}\else#1\fi}}
+\ifMLBranded
+  \hypersetup{colorlinks=true,linkcolor=MLMidnightPurple,urlcolor=MLMidnightPurple,citecolor=MLMidnightPurple}
+  % The logo uses a viewport around the existing mark, not a modified image.
+  % At 96 dpi, these trims remove the large portrait canvas around the logo.
+  \AddToShipoutPictureFG{%
+    \AtPageUpperLeft{%
+      \raisebox{-0.60in}[0pt][0pt]{%
+        \hspace*{\dimexpr1in+\oddsidemargin\relax}%
+        \makebox[\textwidth][l]{%
+          \includegraphics[height=0.30in,trim=210bp 522bp 168bp 352bp,clip]{\MLLogoFile}%
+          \hspace{0.10in}%
+          \raisebox{0.10in}{\normalfont\fontsize{8}{9}\selectfont\bfseries\textcolor{MLMidnightPurple}{MOTHERLAND TECHNOLOGIES}}%
+          \hfill%
+          \raisebox{0.10in}{\normalfont\fontsize{6.5}{8}\selectfont\textcolor{MLSteel}{\MLHeaderLabel\;|\;\MLPaperStatus}}%
+        }%
+      }%
+    }%
+    \AtPageUpperLeft{%
+      \raisebox{-0.665in}[0pt][0pt]{%
+        \hspace*{\dimexpr1in+\oddsidemargin\relax}%
+        \textcolor{MLGold}{\rule{\textwidth}{0.45pt}}%
+      }%
+    }%
+  }
+\else
+  \hypersetup{hidelinks}
+\fi
