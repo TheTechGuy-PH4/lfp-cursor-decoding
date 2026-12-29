@@ -23,6 +23,7 @@ spread is slightly larger for the Transformer. These are descriptive results on 
 recording and split, not a general model-superiority claim.
 
 The instructor supplied the dataset. Its coordinate units and original research
-source remain unverified. Test performance has not been evaluated. The next project
-state is an auditable validation code release and paper draft; any later test study
-or additional model development must be recorded separately.
+source remain unverified. Test performance has not been evaluated. The project provides an auditable validation code release and a completed research
+paper. Any later test study or additional model development must be recorded
+separately. The paper has not been peer reviewed.
+

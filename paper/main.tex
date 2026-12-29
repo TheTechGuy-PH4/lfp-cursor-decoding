@@ -8,7 +8,7 @@
 \IfFileExists{mltech-brand.tex}{\input{mltech-brand.tex}}{\input{paper/mltech-brand.tex}}
 \graphicspath{{figures/}{paper/figures/}}
 \hypersetup{pdftitle={Neural Cursor Position Prediction: MotherLand IEEE Conference Layout},pdfauthor={Phillip Hogan}}
-\title{From Coursework to Reproducible Neural Cursor-Position Prediction:\\A Five-Seed Comparison of LSTM and Encoder-Only Transformer Models}
+\title{Predicting Cursor Position from Neural Activity:\\LSTM and Transformer Models Across Five Seeds}
 \author{\IEEEauthorblockN{Phillip Hogan}
 \IEEEauthorblockA{MotherLand Technologies\\
 Independent research project\\
@@ -18,37 +18,14 @@ Course origin: Arizona State University}}
 \maketitle
 
 \begin{abstract}
-This study expands a neural engineering course project into an auditable comparison of two models for cursor-position prediction from processed neural recordings. A TensorFlow/\allowbreak Keras LSTM and a PyTorch encoder-only Transformer use 100 preceding samples from 32 channels to predict the next horizontal and vertical coordinates. The instructor-provided recording contains 91,801 processed rows at a nominal 300 Hz. A revised protocol fits feature scaling on training rows only, uses chronological training/validation/reserved-test partitions, and excludes windows crossing timestamp gaps. Five seeds per model are compared on the same 13,570 validation targets. The Transformer reduces average direct two-dimensional position miss from \mSD{5,177.01}{419.51} to \mSD{4,941.83}{471.25} dataset units, a 4.54\% reduction; its mean squared-coordinate error score is 11.80\% lower. Direct-distance improvement occurs in three of five seeds, and trajectory plots retain substantial amplitude errors. The contribution is a documented evaluation and reproducibility workflow, not a new neural architecture. Physical coordinate units, upstream processing, external generalization, and reserved-test performance remain unresolved or unassessed.
+This study expands a neural engineering course project into an auditable comparison of two models for cursor-position prediction from processed neural recordings. A long short-term memory (LSTM) network and an encoder-only Transformer use 100 preceding samples from 32 neural channels to predict the next horizontal and vertical cursor coordinates. The instructor-provided recording contains 91,801 processed rows at a nominal 300 Hz. A revised protocol fits feature scaling on training rows only, uses chronological training/validation/reserved-test partitions, and excludes windows crossing timestamp gaps. Five seeds per model are compared on the same 13,570 validation targets. The Transformer reduces average direct two-dimensional position miss from \mSD{5,177.01}{419.51} to \mSD{4,941.83}{471.25} dataset units, a 4.54\% reduction; its mean squared-coordinate error score is 11.80\% lower. Direct-distance improvement occurs in three of five seeds, and trajectory plots retain substantial amplitude errors. The contribution is a documented evaluation and reproducibility workflow, not a new neural architecture. Physical coordinate units, upstream processing, external generalization, and reserved-test performance remain unresolved or unassessed.
 \end{abstract}
 
 \begin{IEEEkeywords}
 Neural decoding, local field potentials, recurrent neural networks, attention, reproducibility.
 \end{IEEEkeywords}
 
-\MLSection{Project question and scope}
-The project asks a concrete question: \emph{Can approximately one-third of a second of recorded neural activity predict the cursor's next position?} The output is a horizontal and a vertical coordinate. This is offline sequence-to-one regression; no text generation, online cursor actuation, or closed-loop user study is performed.
-
-LSTM recurrent networks provide learned temporal memory~\cite{lstm}, while Transformer architectures use attention to build contextual sequence representations~\cite{attention}. Here, their course-project implementations are retained and compared under a more explicit data and reporting protocol. The study does not introduce an architecture or establish superiority over the neural decoding literature.
-
-The original project comprised Jupyter notebooks, exports, and saved models. The revision adds shared Python modules, saved configurations, tests, training commands, best-checkpoint records, predictions, and a five-seed validation comparison. Historical scores are retained separately because the evaluation protocol changed.
-
-\MLSection{Data and prediction task}
-\MLSubsection{Recording provenance and verified structure}
-The course instructor supplied the processed MATLAB file.\footnote{\texttt{delta\_reach\_20080724-111450-001\_Processed.mat}} The source notebooks identify the input as local field potential (LFP) data. The inspected file contains \texttt{neural\_\allowbreak data\_\allowbreak pro} with shape $91{,}801\times32$, \texttt{mouse\_\allowbreak position} with shape $91{,}801\times2$, and a timestamp vector. The processed sampling-rate field is 300 Hz. These arrays contain finite values.
-
-The original research source, acquisition protocol, participant metadata, physical coordinate units, and upstream filtering details have not been established. In particular, historical references to pixels and frequency features are not independently confirmed by this file inspection. No participant species or dataset identity is inferred from the filename. Data access remains through an authorized course/research source; a public dataset license has not been established.
-
-Three gaps occur after zero-based rows 18,600, 38,850, and 65,850, with timestamp jumps of approximately 40.00, 58.00, and 19.50 seconds. The revised code does not treat rows across these gaps as continuous samples.
-
-\MLSubsection{Meaning of the input and target}
-At target row $t$, the model receives neural rows $t-100$ through $t-1$ and predicts the two coordinates at row $t$. The 100 samples represent about 0.33 seconds of context. The forecast horizon from the last available input is one nominal sample, about 3.33 milliseconds. It is not a one-third-second-ahead forecast.
-
-Each time sample is a token for the Transformer, containing 32 neural features. The encoder attends within the provided historical window. All supplied inputs precede the target; an autoregressive decoder or text tokenizer is not used. Upstream preprocessing causality remains unknown, so the indexing alone does not establish end-to-end online causality.
-
-\MLSection{Revised experimental protocol}
-\MLSubsection{Chronological partitions and preprocessing}
-The first 70\% of rows form the training partition, the next 15\% form validation, and the remainder is reserved for testing. Boundaries use half-open Python row ranges. Feature means and scales are fitted on training rows only; position targets retain their original coordinate values. Windows are built inside each partition, and every timestamp interval through the target must lie between $0.5/300$ and $1.5/300$ seconds.
-
+% Declare wide floats early for interleaved IEEEtran placement.
 \begin{table*}[t]
 \centering\footnotesize
 \caption{Data partitions and eligible prediction windows. The reserved partition is counted but its model performance is not evaluated.}
@@ -63,38 +40,12 @@ Reserved test & $[78030,91801)$ & 13,671 & 0\\
 \end{tabular}
 \end{table*}
 
-The 100 initial rows of each partition cannot supply a complete in-partition history. The additional gap exclusions remove 300 otherwise eligible windows. Target indices and true coordinates are identical across the baselines and all ten neural runs.
-
-\MLSubsection{Models and baselines}
-The LSTM is implemented in TensorFlow/\allowbreak Keras as LSTM(64), Dense(32, ReLU), and Dense(2), with 26,978 trainable parameters. The Transformer is implemented in PyTorch~\cite{pytorch}: a learned 32-to-64 projection, sinusoidal positional encoding, three encoder layers, four heads, feedforward dimension 128, dropout 0.1, and a linear two-coordinate regressor on the last encoded position. It has 102,658 trainable parameters. Its sequence-first layout and standard encoder-layer cloning behavior follow the original notebook.
-
-The constant baseline predicts the mean eligible training position. Ridge regression uses the latest available 32-channel neural sample, with regularization chosen from $\{0.1,1,10,100,1000\}$ by validation squared error. The selected value is 1000. This is a simple latest-sample reference, not a history-matched linear baseline.
-
-\MLSubsection{Training, selection, and random seeds}
-Both neural models use Adam, learning rate 0.001, batches of 32, a 50-epoch ceiling, and validation-squared-error early stopping with patience five. Best checkpoints are saved and reloaded before final validation prediction. The original LSTM already used this ceiling and patience; the historical Transformer instead ran for a fixed 20 epochs. This budget change is part of the revision.
-
-The seeds are 7, 21, 42, 84, and 2026. Seed 42 was trained and inspected before the other seeds were specified. Its completed runs are retained as pilots; eight additional runs use fixed non-seed settings. Deterministic operations are requested and framework environments are separated, but identical seed numbers do not imply identical random-number streams across frameworks. Equal epoch ceilings do not equalize parameter count, compute, or optimization behavior.
-
-The author executed the runs on an NVIDIA GeForce RTX 4080 SUPER under WSL, with Python 3.12.3 and driver 610.88. The recorded LSTM environment uses TensorFlow 2.22.1, Keras 3.16.0, and NumPy 2.3.5. The Transformer environment uses PyTorch 2.14.1+cu126 and NumPy 2.6.0. Exact package inventories and source/data hashes are saved. An initial TensorFlow import failure with NumPy 2.6.0 was resolved in that environment by pinning NumPy 2.3.5 and repeating runtime checks.
-
-\MLSection{Measurements in terms of cursor prediction}
-The primary project-facing measurement is \textbf{average direct two-dimensional position miss}: the straight-line separation between the predicted and actual cursor points. It answers ``how far away was the predicted cursor?'' The \textbf{average coordinate error} (MAE) averages absolute horizontal and vertical errors. \textbf{Coordinate RMSE} emphasizes larger coordinate mistakes. The \textbf{squared-coordinate score} (MSE) is the training and checkpoint-selection criterion, expressed in squared coordinate units.
-
-For $N$ validation positions, let $e_{x,i}=\hat x_i-x_i$ and $e_{y,i}=\hat y_i-y_i$. These are errors in horizontal and vertical cursor coordinates, not pixel values unless units are later verified:
-\begin{align}
-\text{coordinate MSE}&=\frac{1}{2N}\sum_{i=1}^{N}(e_{x,i}^{2}+e_{y,i}^{2}),\\
-\text{coordinate MAE}&=\frac{1}{2N}\sum_{i=1}^{N}(|e_{x,i}|+|e_{y,i}|),\\
-\text{mean direct 2D miss}&=\frac{1}{N}\sum_{i=1}^{N}\sqrt{e_{x,i}^{2}+e_{y,i}^{2}}.
-\end{align}
-Coordinate RMSE is the square root of coordinate MSE. It is not mean direct distance. Five-seed tables average the measurements of five separately trained models; they do not evaluate an ensemble. Sample standard deviations describe training-seed variation on this recording and split, not confidence intervals or variation between subjects/sessions. No percentage-accuracy conversion or independent-window significance claim is made.
-
-\MLSection{Validation results}
 \begin{table*}[t]
 \centering\footnotesize
 \caption{Validation error in dataset coordinate units. Neural entries are mean $\pm$ sample standard deviation across five seeds.}
 \begin{tabular}{lrrr}
 \toprule
-Predictor & Direct 2D miss & Coordinate MAE & Coordinate RMSE\\
+Predictor & Direct 2D miss & Axis miss (MAE) & Large-miss error (RMSE)\\
 \midrule
 Training mean & 6,056.82 & 3,946.53 & 4,497.34\\
 Ridge & 6,017.65 & 3,906.23 & 4,515.81\\
@@ -103,10 +54,6 @@ Transformer & \mSD{4,941.83}{471.25} & \mSD{3,216.32}{290.21} & \mSD{3,920.56}{1
 \bottomrule
 \end{tabular}
 \end{table*}
-
-The Transformer reduces the average direct cursor-position miss by 235.18 units (4.54\%) relative to the LSTM. Its average coordinate MAE is 3.92\% lower. Mean coordinate MSE is $15{,}385{,}872.13\pm1{,}076{,}101.26$ versus $17{,}443{,}624.14\pm1{,}797{,}553.38$, an 11.80\% reduction. The larger percentage for squared error reflects a different measurement, not a contradictory accuracy estimate.
-
-The Transformer has a lower mean direct miss and coordinate MAE in three of five seeds, and a lower coordinate MSE/RMSE in four. It has lower horizontal RMSE in all five seeds but lower vertical RMSE in two. Its median direct miss is lower in two seeds. Thus the evidence does not support uniform superiority across runs, axes, or all error summaries.
 
 \begin{table*}[t]
 \centering\footnotesize
@@ -130,31 +77,99 @@ Seed & LSTM miss & Transformer miss & LSTM selected epoch & Transformer selected
 \caption{Project-facing validation errors. Colored points are individual training seeds; black diamonds/bars are means and sample standard deviations. Gray lines are deterministic baselines. The bars are not confidence intervals.}
 \end{figure*}
 
-\MLSubsection{Learning curves and movement reconstruction}
-Training error usually decreases substantially beyond the selected checkpoint without matching validation improvement (Figure~\ref{fig:curves}). This is consistent with a generalization gap, especially in the Transformer runs. Early checkpoint selection preserves the lowest observed validation score; it does not establish robust out-of-session performance.
-
-The previously inspected seed-42 illustration (Figure~\ref{fig:trajectory}) shows predictions that underestimate large cursor excursions and change abruptly. Across all ten saved runs, predicted coordinate standard deviations are lower than the actual coordinate standard deviations on both axes. This describes compressed predicted variation; its cause has not been isolated. Lower average error therefore should not be interpreted as accurate reconstruction of the complete cursor trajectory or usable closed-loop control.
-
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{five-seed-training-curves.pdf}
 \caption{All training and validation curves. Checkpoint markers identify the minimum validation squared-error score. The original notebook architectures are retained, while the revised data protocol and selection policy are explicit.}
 \label{fig:curves}
 \end{figure*}
+
 \begin{figure*}[t]
 \includegraphics[width=\linewidth]{seed42-cursor-trajectories.pdf}
 \caption{Actual and predicted coordinates for the previously inspected seed-42 pilots. This is not a best-seed selection. Lines do not bridge the excluded recording gap. Physical coordinate units remain unverified.}
 \label{fig:trajectory}
 \end{figure*}
 
+\MLSection{Project question and scope}
+The project asks a concrete question: \emph{Can approximately one-third of a second of recorded neural activity predict the cursor's next position?} The output is a horizontal and a vertical coordinate. The models are evaluated on saved recordings: each short history of neural activity produces one predicted cursor position. A prediction is useful here when it lands close to the recorded position. The study does not move a live cursor or test whether a person can control one.
+
+An LSTM carries a learned memory through successive samples~\cite{lstm}. A Transformer uses attention to combine information from different samples in the supplied history~\cite{attention}. Both produce the same two outputs, so their predictions can be compared against the same recorded cursor positions. Here, their course-project implementations are retained and compared under a more explicit data and reporting protocol.
+
+The original project comprised Jupyter notebooks, exports, and saved models. The revision adds shared Python modules, saved configurations, tests, training commands, best-checkpoint records, predictions, and a five-seed validation comparison. Historical scores are retained separately because the evaluation protocol changed.
+
+\MLSection{Data and prediction task}
+\MLSubsection{Recording provenance and verified structure}
+The course instructor supplied the processed MATLAB file.\footnote{\texttt{delta\_reach\_20080724-111450-001\_Processed.mat}} The source notebooks identify the input as local field potential (LFP) data. The inspected file contains \texttt{neural\_\allowbreak data\_\allowbreak pro} with shape $91{,}801\times32$, \texttt{mouse\_\allowbreak position} with shape $91{,}801\times2$, and a timestamp vector. The processed sampling-rate field is 300 Hz. These arrays contain finite values.
+
+The original research source, acquisition protocol, participant metadata, physical coordinate units, and upstream filtering details have not been established. In particular, historical references to pixels and frequency features are not independently confirmed by this file inspection. Data access remains through an authorized course/research source; a public dataset license has not been established.
+
+Three gaps occur after zero-based rows 18,600, 38,850, and 65,850, with timestamp jumps of approximately 40.00, 58.00, and 19.50 seconds. The revised code does not treat rows across these gaps as continuous samples.
+
+\MLSubsection{Meaning of the input and target}
+At target row $t$, the model receives neural rows $t-100$ through $t-1$ and predicts the two coordinates at row $t$. The 100 samples represent about 0.33 seconds of context. The forecast horizon from the last available input is one nominal sample, about 3.33 milliseconds. It is not a one-third-second-ahead forecast.
+
+Each time sample is a token for the Transformer, containing 32 neural features. The encoder attends within the provided historical window. All supplied inputs precede the target; an autoregressive decoder or text tokenizer is not used. Upstream preprocessing causality remains unknown, so the indexing alone does not establish end-to-end online causality.
+
+\MLSection{Revised experimental protocol}
+\MLSubsection{Chronological partitions and preprocessing}
+The first 70\% of rows teach the models the relationship between neural activity and cursor position. The next 15\%, called validation data, are used to choose when to stop training and compare the resulting models. The remaining rows are reserved for a later test and are not scored in this study. Keeping this time order prevents future sections of the recording from being mixed into earlier training examples. Boundaries use half-open Python row ranges. Neural channels are put on comparable numerical scales using only the training rows. Using later rows to choose those scales would allow information from the evaluation period to influence training. The horizontal and vertical positions keep their original coordinate values. Windows are built inside each partition, and every timestamp interval through the target must lie between $0.5/300$ and $1.5/300$ seconds.
+
+
+
+The 100 initial rows of each partition cannot supply a complete in-partition history. The additional gap exclusions remove 300 otherwise eligible windows. Target indices and true coordinates are identical across the baselines and all ten neural runs.
+
+\MLSubsection{Models and baselines}
+The LSTM is implemented in TensorFlow/\allowbreak Keras as LSTM(64), Dense(32, ReLU), and Dense(2), with 26,978 trainable parameters. The Transformer is implemented in PyTorch~\cite{pytorch}: a learned 32-to-64 projection, sinusoidal positional encoding, three encoder layers, four heads, feedforward dimension 128, dropout 0.1, and a linear two-coordinate regressor on the last encoded position. It has 102,658 trainable parameters. Its sequence-first layout and standard encoder-layer cloning behavior follow the original notebook.
+
+Two simple predictors provide context for the neural networks. The constant baseline always predicts the same point: the average eligible training position. Ridge regression, a linear predictor with a penalty against overly large fitted coefficients, uses the latest available 32-channel neural sample, with regularization chosen from $\{0.1,1,10,100,1000\}$ by validation squared error. The selected value is 1000. This is a simple latest-sample reference, not a history-matched linear baseline.
+
+\MLSubsection{Training, selection, and random seeds}
+Both neural models use Adam to adjust their learned weights. The learning rate, 0.001, controls the size of those adjustments. Each update uses a batch of 32 training windows. One epoch means one pass through the training windows; each run allows at most 50 passes. After each pass, the model predicts the validation positions. Training stops after five consecutive passes without a lower validation squared-error score. A checkpoint is a saved set of model weights. The checkpoint with the lowest validation score is reloaded to produce that run's reported predictions. The original LSTM already used this ceiling and patience; the historical Transformer instead ran for a fixed 20 epochs. This budget change is part of the revision.
+
+Training includes random choices, such as starting weights and the order of examples. A random seed fixes those choices for a repeatable run. Training the same model under five seeds tests how much the result changes with those choices. The seed labels are 7, 21, 42, 84, and 2026; their numerical sizes do not represent better or worse settings. Seed 42 was trained and inspected before the other seeds were specified. Its completed runs are retained as pilots; eight additional runs use fixed non-seed settings. Deterministic operations are requested and framework environments are separated, but identical seed numbers do not imply identical random-number streams across frameworks. Equal epoch ceilings do not equalize parameter count, compute, or optimization behavior.
+
+Runs used an NVIDIA GeForce RTX 4080 SUPER under WSL and Python 3.12.3. The LSTM environment uses TensorFlow 2.22.1, Keras 3.16.0, and NumPy 2.3.5; the Transformer environment uses PyTorch 2.14.1+cu126 and NumPy 2.6.0. Package inventories, runtime checks, troubleshooting, and source/data hashes are recorded in the repository.
+
+\MLSection{Measurements in terms of cursor prediction}
+The primary project-facing measurement is \textbf{average direct two-dimensional position miss}: the straight-line separation between the predicted and actual cursor points. It answers ``how far away was the predicted cursor?'' The \textbf{average coordinate error}, conventionally called mean absolute error (MAE), measures the average horizontal or vertical miss separately. \textbf{Coordinate error emphasizing large misses}, or root mean squared error (RMSE), gives unusually large mistakes more influence. The \textbf{squared-coordinate score}, or mean squared error (MSE), is the score minimized during training and used to select the saved model. Lower values mean smaller prediction errors for all four measures; MSE uses squared coordinate units rather than a distance.
+
+For example, a prediction displaced by 3 units horizontally and 4 vertically misses the actual point by 5 units directly. Its average coordinate miss is 3.5 units, its squared-coordinate score is 12.5, and its coordinate RMSE is about 3.54 units. These describe the same mistake in different ways. Because the recording's units are unverified, none can yet be converted into millimeters or a practical cursor-control tolerance.
+
+For $N$ validation positions, let $e_{x,i}=\hat x_i-x_i$ and $e_{y,i}=\hat y_i-y_i$. These are errors in horizontal and vertical cursor coordinates, not pixel values unless units are later verified:
+\begin{align}
+\text{coordinate MSE}&=\frac{1}{2N}\sum_{i=1}^{N}(e_{x,i}^{2}+e_{y,i}^{2}),\\
+\text{coordinate MAE}&=\frac{1}{2N}\sum_{i=1}^{N}(|e_{x,i}|+|e_{y,i}|),\\
+\text{mean direct 2D miss}&=\frac{1}{N}\sum_{i=1}^{N}\sqrt{e_{x,i}^{2}+e_{y,i}^{2}}.
+\end{align}
+Coordinate RMSE is the square root of coordinate MSE. It is not mean direct distance. Five-seed tables average the measurements of five separately trained models; they do not evaluate an ensemble. Sample standard deviations describe training-seed variation on this recording and split, not confidence intervals or variation between subjects/sessions. No percentage-accuracy conversion or independent-window significance claim is made.
+
+\MLSection{Validation results}
+
+
+Across the five runs, the Transformer's predicted point is 235.18 dataset units closer to the recorded point on average, a 4.54\% smaller direct miss than the LSTM. This is a reduction in distance error, not a 4.54-percentage-point increase in accuracy. Its average coordinate MAE is 3.92\% lower. Mean coordinate MSE is $15{,}385{,}872.13\pm1{,}076{,}101.26$ versus $17{,}443{,}624.14\pm1{,}797{,}553.38$, an 11.80\% reduction. The larger percentage for squared error reflects a different measurement, not a contradictory accuracy estimate.
+
+The Transformer has a lower mean direct miss and coordinate MAE in three of five seeds, and a lower coordinate MSE/RMSE in four. It has lower horizontal RMSE in all five seeds but lower vertical RMSE in two. Its median direct miss is lower in two seeds. Thus the evidence does not support uniform superiority across runs, axes, or all error summaries.
+
+
+
+
+
+\MLSubsection{Learning curves and movement reconstruction}
+Training error usually decreases substantially beyond the selected checkpoint without matching validation improvement (Figure~\ref{fig:curves}). This is consistent with a generalization gap, especially in the Transformer runs. Early checkpoint selection preserves the lowest observed validation score; it does not establish robust out-of-session performance.
+
+The previously inspected seed-42 illustration (Figure~\ref{fig:trajectory}) shows predictions that underestimate large cursor excursions and change abruptly. Across all ten saved runs, predicted coordinate standard deviations are lower than the actual coordinate standard deviations on both axes. This describes compressed predicted variation; its cause has not been isolated. Lower average error therefore should not be interpreted as accurate reconstruction of the complete cursor trajectory or usable closed-loop control.
+
+
+
+
 \MLSection{Historical audit and reproducibility}
-The historical LSTM output reports best validation MSE 10,241,253 at epoch 14 and MAE 2,075.845. Historical Transformer comparison text names epoch 8 with MSE 9,702,376.7571, but its complete saved training log has a lower value, 9,658,312.9585, at epoch 15. Correcting that interpretation does not rerun or alter the original files.
+The repository preserves the original outputs and corrects a historical reporting error: the lowest saved Transformer validation score occurred at epoch 15, not epoch 8. This correction does not rerun the original experiment.
 
 The historical notebooks fit scaling before their 80/20 split. The LSTM holdout is used for early stopping despite being labeled test. Transformer MAE is not recorded, and commentary compares LSTM MAE to Transformer RMSE as if they were the same quantity. The revised workflow uses training-only scaling, separate validation/reserved-test partitions, gap-aware windows, matching measurements, and records for both checkpoint selection and preprocessing.
 
 Because the partitions, window eligibility, random seeds, package versions, and Transformer stopping policy differ, historical and revised scores cannot be treated as directly comparable improvement percentages. Exact historical fresh-kernel execution and environment reproduction have not been established. The supporting HTML pipeline uses additional information and is not included in this neural-input-only comparison.
 
-The artifact audit checks dataset/source hashes, validation target alignment, actual coordinates, scaler parameters, recomputed measurements, and selected epochs for all ten neural runs. Core data/metric tests also pass independently. The author's WSL outputs document architecture, training-step, and checkpoint round-trip tests and GPU smoke checks. The review ZIP omits checkpoint binaries, so the independent review does not itself reload the desktop's weights.
+Artifact checks cover dataset/source hashes, target alignment, recorded coordinates, scaling, recomputed measurements, and selected epochs for all ten runs. Desktop tests verify architecture, learning updates, checkpoint restoration, and GPU execution; independent artifact review does not itself reload those weights.
 
 \MLSection{Limitations and next evaluation}
 The evidence is limited to one processed recording, one chronological partition, and five seeds per model. Adjacent windows overlap and are not independent subject/session replicates. Seed 42 was examined before the additional-seed plan. Models differ in capacity and framework; the linear reference does not use the full history. No controlled ablation separates the effects of individual preprocessing and protocol changes.
@@ -168,7 +183,7 @@ The revised workflow supports an auditable offline comparison of LSTM and encode
 
 
 \MLUnnumberedSection{Data, code, and assistance statement}
-The author developed the course project independently. The course instructor supplied the MATLAB recording. Code, configurations, historical-artifact records, and validation outputs are organized in the accompanying repository; this draft does not claim an already published repository URL or a public raw-data license. Original supporting notebooks disclose Gemini assistance. Revised tooling and manuscript drafting used ChatGPT assistance. Numerical experiments were executed on the author's desktop, and their records are preserved. This draft is not submitted or peer reviewed.
+Phillip Hogan developed the course project independently and executed the numerical experiments on his desktop. The course instructor supplied the MATLAB recording. Code, configurations, historical-artifact records, and validation outputs accompany this paper at \url{https://github.com/TheTechGuy-PH4/lfp-cursor-decoding}. The raw recording is excluded; a public raw-data license has not been established. Original supporting notebooks disclose Gemini assistance. Revised tooling and manuscript preparation used ChatGPT assistance. This is an independent research paper; it has not been peer reviewed or endorsed by IEEE.
 
 \begin{thebibliography}{9}
 \bibitem{lstm} S. Hochreiter and J. Schmidhuber, ``Long Short-Term Memory,'' \emph{Neural Computation}, vol. 9, no. 8, pp. 1735--1780, 1997. \href{https://doi.org/10.1162/neco.1997.9.8.1735}{doi:10.1162/neco.1997.9.8.1735}.
@@ -177,3 +192,4 @@ The author developed the course project independently. The course instructor sup
 \end{thebibliography}
 
 \end{document}
+

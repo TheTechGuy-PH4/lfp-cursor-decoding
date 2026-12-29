@@ -26,7 +26,9 @@ The Transformer has a smaller average direct miss in **three of five seeds**, an
 
 ![Five-seed cursor-position errors](docs/figures/five-seed-position-errors.png)
 
-See [audited findings](docs/AUDIT_FINDINGS.md), [complete seed results](docs/SEED_STUDY_RESULTS.md), [measurement explanations](docs/RESULTS_READING_GUIDE.md), and the [paper draft](paper/main.tex).
+Read the [research paper](paper/manuscript.pdf) for the full experiment and interpretation.
+
+See [audited findings](docs/AUDIT_FINDINGS.md), [complete seed results](docs/SEED_STUDY_RESULTS.md), [measurement explanations](docs/RESULTS_READING_GUIDE.md), and the [research paper](paper/main.tex).
 
 ## Models and protocol
 
@@ -55,7 +57,7 @@ The comparison uses different architectures, parameter counts, and frameworks. E
 | `results/` | Run records, histories, best checkpoints, preprocessing parameters, and validation predictions |
 | `notebooks/` | Results explorer and preserved class notebooks |
 | `docs/` | Protocols, change history, audit findings, results, provenance, and figures |
-| `paper/` | Overleaf-compatible validation paper draft and figures |
+| `paper/` | Overleaf-compatible validation research paper and figures |
 | `artifacts/class-submission/` | Preserved historical trained-model files |
 | `data/raw/` | Local instructor-provided MATLAB file; excluded from Git |
 | `archive/original-project/` | Untouched local archive, excluded from Git |
@@ -133,8 +135,13 @@ The original reports recorded an LSTM best validation MSE of 10,241,253 at epoch
 
 The revised 70/15/15 experiments change preprocessing, eligible windows, and evaluation. Their scores must not be presented as a direct improvement percentage over the original 80/20 class scores. See [class-to-research changes](docs/CLASS_TO_RESEARCH_CHANGES.md).
 
-This project is an exploratory, single-recording validation study. Dataset source details, coordinate units, upstream preprocessing, external/session generalization, real-time latency, and closed-loop behavior remain unresolved or untested. The paper is a draft, not a submitted or peer-reviewed publication.
+This project is an exploratory, single-recording validation study. Dataset source details, coordinate units, upstream preprocessing, external/session generalization, real-time latency, and closed-loop behavior remain unresolved or untested. The paper is a completed validation research report. It has not been peer reviewed or accepted by a journal or conference.
 
 ## Authorship and assistance
 
-Phillip Hogan created the course project independently. The supporting original notebooks disclose Gemini assistance. Revised tooling, documentation, and manuscript drafting were developed with ChatGPT assistance, followed by recorded tests and artifact audits. Framework training was executed on the author's WSL desktop. Third-party frameworks and course materials retain their own terms. No repository-wide code license has yet been selected.
+Phillip Hogan created the course project independently. The supporting original notebooks disclose Gemini assistance. Revised tooling, documentation, and manuscript preparation were developed with ChatGPT assistance, followed by recorded tests and artifact audits. Framework training was executed on the author's WSL desktop. Third-party frameworks and course materials retain their own terms. No repository-wide code license has yet been selected.
+
+
+## Reading the experiment
+
+Start with the [plain-language reader guide](docs/READER_GUIDE.md) for the project question, measurement meanings, training settings, and limits of the findings.

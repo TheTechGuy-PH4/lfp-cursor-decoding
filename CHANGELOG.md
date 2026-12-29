@@ -1,5 +1,12 @@
 # Change log
 
+## Paper readability revision — 2026-12-29
+
+- Explain experiment settings and outcomes in project terms, with worked examples.
+- Add a beginner-oriented reader guide and remove active draft status.
+- Rebuild branded and unbranded IEEEtran papers; numerical evidence unchanged.
+- Add read-only screening of reachable Git history before public visibility.
+
 ## Unreleased: 0.1.0 validation candidate
 
 - Expanded the class notebooks into shared data, metric, model, and training modules.
@@ -13,3 +20,4 @@
 - Corrected interpretation of the historical Transformer best epoch without rewriting original artifacts.
 
 Historical class scores and revised scores use different protocols and are not combined as a direct improvement percentage.
+

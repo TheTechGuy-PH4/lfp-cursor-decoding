@@ -11,7 +11,7 @@ Upload this folder's contents as an Overleaf project and select the desired main
 file. Use pdfLaTeX. Both variants use the unmodified IEEEtran conference class,
 US Letter paper, two columns, and 10-point Times-family body text.
 
-The branded PDF is `paper-draft.pdf` in the repository. The unbranded reference
+The branded PDF is `manuscript.pdf` in the repository. The unbranded reference
 is `ieee-submission-layout.pdf`. The research remains a validation report;
 neither filename implies acceptance, submission, or peer review.
 
@@ -37,3 +37,4 @@ instructions. No IEEE logo, publisher copyright notice, or endorsement is fabric
 
 Official template guidance:
 https://conferences.ieeeauthorcenter.ieee.org/write-your-paper/authoring-tools-and-templates/
+
